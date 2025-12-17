@@ -147,17 +147,22 @@ def geocode_address_sync(address: str):
     
     raise ValueError(f"Adresse non trouvée: {address}")
 
-def calculate_distance_sync(origin_coords, dest_coords):
+def calculate_distance_sync(origin_coords, dest_coords, api_key: str = None):
     """Calculate distance using OpenRouteService"""
-    if not ors_client:
+    # Use provided API key or fallback to environment variable
+    key_to_use = api_key or ORS_API_KEY
+    if not key_to_use:
         raise ValueError("OpenRouteService API non configuré")
+    
+    # Create client with the appropriate key
+    client = openrouteservice.Client(key=key_to_use)
     
     coords = [
         [origin_coords[1], origin_coords[0]],  # [lon, lat]
         [dest_coords[1], dest_coords[0]]
     ]
     
-    routes = ors_client.directions(
+    routes = client.directions(
         coordinates=coords,
         profile='driving-car',
         format='geojson'
@@ -495,9 +500,12 @@ async def calculate_quote(request: QuoteRequest):
     
     # Send email
     notification_email = settings.get("notification_email", "info@sercovier.ca")
+    sender_email = settings.get("sender_email", SENDER_EMAIL)
+    resend_key = settings.get("resend_api_key") or RESEND_API_KEY
+    
     if pdf_bytes:
         try:
-            email_sent = await send_quote_email(quote_data, pdf_bytes, notification_email)
+            email_sent = await send_quote_email(quote_data, pdf_bytes, notification_email, sender_email, resend_key)
             quote_data["pdf_sent"] = email_sent
         except Exception as e:
             logger.error(f"Email sending error: {e}")
