@@ -73,6 +73,7 @@ class Settings(BaseModel):
     client_max_per_tap: float = Field(default=0.23)
     base_lat: Optional[float] = None
     base_lon: Optional[float] = None
+    notification_email: str = Field(default="info@sercovier.ca")
 
 class SettingsUpdate(BaseModel):
     base_address: Optional[str] = None
@@ -81,6 +82,7 @@ class SettingsUpdate(BaseModel):
     ingeo_max_per_tap: Optional[float] = None
     client_min_per_tap: Optional[float] = None
     client_max_per_tap: Optional[float] = None
+    notification_email: Optional[str] = None
 
 class QuoteRequest(BaseModel):
     client_name: str
@@ -282,7 +284,7 @@ def generate_pdf(quote: dict) -> bytes:
     buffer.seek(0)
     return buffer.getvalue()
 
-async def send_quote_email(quote: dict, pdf_bytes: bytes):
+async def send_quote_email(quote: dict, pdf_bytes: bytes, notification_email: str):
     """Send quote email with PDF attachment"""
     if not RESEND_API_KEY:
         logger.warning("Resend API key not configured, skipping email")
@@ -315,7 +317,7 @@ async def send_quote_email(quote: dict, pdf_bytes: bytes):
     
     params = {
         "from": SENDER_EMAIL,
-        "to": ["info@sercovier.ca"],
+        "to": [notification_email],
         "subject": f"Nouvelle demande d'évaluation - {quote['maple_grove_name']}",
         "html": html_content,
         "attachments": [
@@ -328,7 +330,7 @@ async def send_quote_email(quote: dict, pdf_bytes: bytes):
     
     try:
         email = await asyncio.to_thread(resend.Emails.send, params)
-        logger.info(f"Email sent successfully: {email}")
+        logger.info(f"Email sent successfully to {notification_email}: {email}")
         return True
     except Exception as e:
         logger.error(f"Failed to send email: {str(e)}")
@@ -483,9 +485,10 @@ async def calculate_quote(request: QuoteRequest):
         pdf_bytes = None
     
     # Send email
+    notification_email = settings.get("notification_email", "info@sercovier.ca")
     if pdf_bytes:
         try:
-            email_sent = await send_quote_email(quote_data, pdf_bytes)
+            email_sent = await send_quote_email(quote_data, pdf_bytes, notification_email)
             quote_data["pdf_sent"] = email_sent
         except Exception as e:
             logger.error(f"Email sending error: {e}")
