@@ -290,11 +290,14 @@ def generate_pdf(quote: dict) -> bytes:
     buffer.seek(0)
     return buffer.getvalue()
 
-async def send_quote_email(quote: dict, pdf_bytes: bytes, notification_email: str):
+async def send_quote_email(quote: dict, pdf_bytes: bytes, notification_email: str, sender_email: str, api_key: str):
     """Send quote email with PDF attachment"""
-    if not RESEND_API_KEY:
+    if not api_key:
         logger.warning("Resend API key not configured, skipping email")
         return False
+    
+    # Set the API key for this request
+    resend.api_key = api_key
     
     pdf_base64 = base64.b64encode(pdf_bytes).decode('utf-8')
     
@@ -322,7 +325,7 @@ async def send_quote_email(quote: dict, pdf_bytes: bytes, notification_email: st
     """
     
     params = {
-        "from": SENDER_EMAIL,
+        "from": sender_email,
         "to": [notification_email],
         "subject": f"Nouvelle demande d'évaluation - {quote['maple_grove_name']}",
         "html": html_content,
@@ -336,7 +339,7 @@ async def send_quote_email(quote: dict, pdf_bytes: bytes, notification_email: st
     
     try:
         email = await asyncio.to_thread(resend.Emails.send, params)
-        logger.info(f"Email sent successfully to {notification_email}: {email}")
+        logger.info(f"Email sent successfully to {notification_email} from {sender_email}: {email}")
         return True
     except Exception as e:
         logger.error(f"Failed to send email: {str(e)}")
