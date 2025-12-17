@@ -121,13 +121,23 @@ class GeocodeResponse(BaseModel):
 # ================== HELPERS ==================
 
 def geocode_address_sync(address: str):
-    """Geocode address using Nominatim"""
-    geolocator = Nominatim(user_agent="erabliere_calculator_v1")
+    """Geocode address using Nominatim with retry logic"""
+    geolocator = Nominatim(user_agent="erabliere_calculator_quebec_v2")
     search_query = f"{address}, Québec, Canada"
-    location = geolocator.geocode(search_query, timeout=10)
-    if not location:
-        raise ValueError(f"Adresse non trouvée: {address}")
-    return location.latitude, location.longitude, location.address
+    
+    # Try up to 3 times with increasing timeout
+    for attempt in range(3):
+        try:
+            timeout = 15 + (attempt * 10)  # 15s, 25s, 35s
+            location = geolocator.geocode(search_query, timeout=timeout)
+            if location:
+                return location.latitude, location.longitude, location.address
+        except Exception as e:
+            logger.warning(f"Geocoding attempt {attempt + 1} failed: {e}")
+            if attempt == 2:
+                raise ValueError(f"Impossible de géocoder l'adresse après 3 tentatives: {address}")
+    
+    raise ValueError(f"Adresse non trouvée: {address}")
 
 def calculate_distance_sync(origin_coords, dest_coords):
     """Calculate distance using OpenRouteService"""
