@@ -1,0 +1,15 @@
+{
+  "tests_run": 7,
+  "tests_passed": 5,
+  "failed_tests": [
+    {
+      "test": "Geocode Endpoint",
+      "error": "Status: 400"
+    },
+    {
+      "test": "Quote Calculation",
+      "error": "Status: 400, Error: Erreur de calcul de distance: Adresse non trouv\u00e9e: 123 Chemin de l'\u00c9rable, Saint-Prosper, QC"
+    }
+  ],
+  "critical_endpoints_ok": false
+}
