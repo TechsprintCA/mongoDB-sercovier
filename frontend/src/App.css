@@ -1,34 +1,90 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+/* Main App Styles - Sugar Shack Ledger Theme */
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+.App {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
 }
 
-.App-link {
-    color: #61dafb;
+/* Hero background with overlay */
+.hero-bg {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(250, 248, 243, 0.85),
+        rgba(243, 232, 211, 0.95)
+    ), url('https://images.unsplash.com/photo-1604189486801-605aad9e36fd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxtYXBsZSUyMGZvcmVzdCUyMGF1dHVtbiUyMHN1bmxpZ2h0fGVufDB8fHxvcmFuZ2V8MTc2NTk0NTQ4M3ww&ixlib=rb-4.1.0&q=85');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Form container */
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Results card special styling */
+.results-card {
+    background: linear-gradient(135deg, #F3E8D3 0%, #FAF8F3 100%);
+    border: 3px solid #5A3A1A;
+    box-shadow: 8px 8px 0px 0px rgba(90, 58, 26, 0.3);
+}
+
+/* Price display */
+.price-range {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #5A3A1A;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #F3E8D3;
+    border-top: 3px solid #C6924B;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FAF8F3;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C6924B;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5A3A1A;
+}
+
+/* Focus states */
+input:focus, 
+textarea:focus, 
+select:focus {
+    outline: none;
+    border-color: #5A3A1A !important;
+    box-shadow: 4px 4px 0px 0px rgba(90, 58, 26, 0.5);
+}
+
+/* Hover transitions */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0px 0px rgba(90, 58, 26, 0.3);
 }
