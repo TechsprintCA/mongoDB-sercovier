@@ -176,21 +176,68 @@ export default function AdminPage() {
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-8">
-            {/* Notification Email */}
+            {/* API Keys */}
+            <Card className="card-maple" data-testid="settings-api-keys-card">
+              <CardHeader>
+                <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
+                  <Key className="w-6 h-6 text-honey" />
+                  Clés API
+                </CardTitle>
+                <CardDescription className="font-body">
+                  Configuration des clés API pour les services externes (laisser vide pour utiliser les valeurs par défaut)
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="resend_api_key" className="font-body font-bold text-maple">
+                    Clé API Resend (pour l'envoi de courriels)
+                  </Label>
+                  <Input
+                    id="resend_api_key"
+                    name="resend_api_key"
+                    type="password"
+                    value={settings.resend_api_key || ""}
+                    onChange={handleInputChange}
+                    placeholder="re_xxxxxxxxx..."
+                    className="input-maple"
+                    data-testid="input-resend-api-key"
+                  />
+                  <p className="text-xs text-charcoal/60">Obtenez votre clé sur resend.com</p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="openrouteservice_api_key" className="font-body font-bold text-maple">
+                    Clé API OpenRouteService (pour le calcul de distance)
+                  </Label>
+                  <Input
+                    id="openrouteservice_api_key"
+                    name="openrouteservice_api_key"
+                    type="password"
+                    value={settings.openrouteservice_api_key || ""}
+                    onChange={handleInputChange}
+                    placeholder="eyJvcmciOi..."
+                    className="input-maple"
+                    data-testid="input-ors-api-key"
+                  />
+                  <p className="text-xs text-charcoal/60">Obtenez votre clé sur openrouteservice.org</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Email Configuration */}
             <Card className="card-maple" data-testid="settings-email-card">
               <CardHeader>
                 <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
                   <Mail className="w-6 h-6 text-honey" />
-                  Courriel de Notification
+                  Configuration des Courriels
                 </CardTitle>
                 <CardDescription className="font-body">
-                  L'adresse courriel où les PDF d'estimation seront envoyés pour révision
+                  Configuration des adresses courriel pour l'envoi des estimations
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="notification_email" className="font-body font-bold text-maple">
-                    Adresse courriel
+                    Courriel de destination (où recevoir les PDF)
                   </Label>
                   <Input
                     id="notification_email"
@@ -202,6 +249,22 @@ export default function AdminPage() {
                     className="input-maple"
                     data-testid="input-notification-email"
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="sender_email" className="font-body font-bold text-maple">
+                    Courriel d'expéditeur (doit être vérifié dans Resend)
+                  </Label>
+                  <Input
+                    id="sender_email"
+                    name="sender_email"
+                    type="email"
+                    value={settings.sender_email || ""}
+                    onChange={handleInputChange}
+                    placeholder="noreply@votredomaine.ca"
+                    className="input-maple"
+                    data-testid="input-sender-email"
+                  />
+                  <p className="text-xs text-charcoal/60">Vérifiez votre domaine sur resend.com/domains pour utiliser votre propre adresse</p>
                 </div>
               </CardContent>
             </Card>
