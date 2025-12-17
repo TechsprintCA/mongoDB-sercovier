@@ -74,6 +74,9 @@ class Settings(BaseModel):
     base_lat: Optional[float] = None
     base_lon: Optional[float] = None
     notification_email: str = Field(default="info@sercovier.ca")
+    sender_email: str = Field(default="onboarding@resend.dev")
+    resend_api_key: Optional[str] = None
+    openrouteservice_api_key: Optional[str] = None
 
 class SettingsUpdate(BaseModel):
     base_address: Optional[str] = None
@@ -83,6 +86,9 @@ class SettingsUpdate(BaseModel):
     client_min_per_tap: Optional[float] = None
     client_max_per_tap: Optional[float] = None
     notification_email: Optional[str] = None
+    sender_email: Optional[str] = None
+    resend_api_key: Optional[str] = None
+    openrouteservice_api_key: Optional[str] = None
 
 class QuoteRequest(BaseModel):
     client_name: str
