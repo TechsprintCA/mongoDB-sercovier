@@ -441,10 +441,12 @@ async def calculate_quote(request: QuoteRequest):
             )
         
         # Calculate distance
+        ors_key = settings.get("openrouteservice_api_key") or ORS_API_KEY
         distance_km = await asyncio.to_thread(
             calculate_distance_sync,
             (base_lat, base_lon),
-            (grove_lat, grove_lon)
+            (grove_lat, grove_lon),
+            ors_key
         )
         distance_km_round_trip = distance_km * 2
         
