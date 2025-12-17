@@ -318,7 +318,7 @@ export default function QuotePage() {
                   )}
 
                   <p className="font-body text-xs text-charcoal/60 text-center pt-4 leading-relaxed">
-                    * Cette approximation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est inGéo qui fait les relevés.
+                    * Cette évaluation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est inGéo qui fait les relevés.
                   </p>
                 </CardContent>
               </Card>
