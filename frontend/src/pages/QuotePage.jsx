@@ -353,10 +353,6 @@ export default function QuotePage() {
                     <span className="text-honey font-bold">3.</span>
                     Recevez deux options de coûts selon vos besoins
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-honey font-bold">4.</span>
-                    Un PDF est envoyé pour révision
-                  </li>
                 </ul>
               </CardContent>
             </Card>
