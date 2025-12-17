@@ -1,0 +1,141 @@
+{
+  "identity": {
+    "persona": "E1",
+    "philosophy": "The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix vintage artisanal aesthetics with modern SaaS precision.",
+      "Emotion First: The app should feel like a warm, trusted family business, not a cold calculation tool.",
+      "Content is King: The quote is the hero. Present it like a certificate or a high-end invoice.",
+      "Texture is Mandatory: No flat colors without noise or grain. Digital screens should feel like paper."
+    ]
+  },
+  "design_system": {
+    "theme": {
+      "name": "Sugar Shack Ledger",
+      "mode": "light",
+      "vibe": "Vintage, Artisanal, Warm, Professional, Quebecois"
+    },
+    "typography": {
+      "headings": {
+        "family": "Pompiere, cursive",
+        "import_url": "https://fonts.googleapis.com/css2?family=Pompiere&family=Roboto:wght@400;500;700&display=swap",
+        "usage": "Use for all H1-H3. MUST be uppercase or capitalized with wide tracking (tracking-wide). Size 2x larger than normal.",
+        "weight": "400"
+      },
+      "body": {
+        "family": "Roboto, sans-serif",
+        "usage": "Use for all inputs, labels, and paragraphs.",
+        "weight": "400 (regular), 700 (bold for labels)"
+      }
+    },
+    "colors": {
+      "palette": {
+        "maple": "#5A3A1A",
+        "honey": "#C6924B",
+        "beige": "#F3E8D3",
+        "charcoal": "#1C1C1C",
+        "cream": "#FAF8F3",
+        "white": "#FFFFFF",
+        "error": "#DC2626"
+      },
+      "tailwind_config": {
+        "extend": {
+          "colors": {
+            "border": "#5A3A1A",
+            "input": "#5A3A1A",
+            "ring": "#C6924B",
+            "background": "#FAF8F3",
+            "foreground": "#1C1C1C",
+            "primary": {
+              "DEFAULT": "#5A3A1A",
+              "foreground": "#FAF8F3"
+            },
+            "secondary": {
+              "DEFAULT": "#F3E8D3",
+              "foreground": "#5A3A1A"
+            },
+            "accent": {
+              "DEFAULT": "#C6924B",
+              "foreground": "#1C1C1C"
+            },
+            "muted": {
+              "DEFAULT": "#F3E8D3",
+              "foreground": "#5A3A1A"
+            },
+            "card": {
+              "DEFAULT": "#F3E8D3",
+              "foreground": "#1C1C1C"
+            }
+          },
+          "borderRadius": {
+            "lg": "0.5rem",
+            "md": "0.3rem",
+            "sm": "0.125rem"
+          },
+          "fontFamily": {
+            "heading": ["Pompiere", "cursive"],
+            "body": ["Roboto", "sans-serif"]
+          }
+        }
+      }
+    },
+    "visual_enhancers": {
+      "texture": "Apply a subtle CSS noise overlay to the body background to simulate paper grain. opacity: 0.03.",
+      "shadows": "Use sharp, directional shadows (box-shadow: 4px 4px 0px #5A3A1A) for cards to give a 'printed' feel.",
+      "borders": "All inputs and cards must have a 1px or 2px solid border in Maple Brown (#5A3A1A)."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-accent text-primary font-heading text-xl uppercase tracking-widest px-8 py-3 border-2 border-primary hover:bg-primary hover:text-accent transition-colors shadow-[4px_4px_0px_0px_rgba(90,58,26,1)] active:translate-y-1 active:shadow-none",
+      "secondary": "bg-transparent text-primary font-heading text-xl uppercase tracking-widest px-8 py-3 border-2 border-primary hover:bg-secondary transition-colors"
+    },
+    "inputs": {
+      "style": "bg-white border-2 border-primary/30 focus:border-primary focus:ring-0 rounded-md h-12 px-4 font-body text-lg placeholder:text-primary/40"
+    },
+    "cards": {
+      "style": "bg-beige border-2 border-primary p-8 rounded-lg shadow-[8px_8px_0px_0px_rgba(90,58,26,0.2)]"
+    },
+    "layout": {
+      "container": "max-w-4xl mx-auto px-6 py-12",
+      "grid": "grid grid-cols-1 md:grid-cols-2 gap-8"
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1604189486801-605aad9e36fd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxtYXBsZSUyMGZvcmVzdCUyMGF1dHVtbiUyMHN1bmxpZ2h0fGVufDB8fHxvcmFuZ2V8MTc2NTk0NTQ4M3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Yellow and green maple leaves, use for hero section background with overlay."
+      },
+      {
+        "category": "accent_texture",
+        "url": "https://images.unsplash.com/photo-1571456653714-a8db063a3e91?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxtYXBsZSUyMHN5cnVwJTIwcG91cmluZyUyMHRleHR1cmV8ZW58MHx8fHllbGxvd3wxNzY1OTQ1NDg1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Golden syrup texture, use for small accents or image cards."
+      }
+    ]
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "Update tailwind.config.js with the provided colors and font families.",
+      "Add the Google Fonts import to index.css or index.html.",
+      "Create a global CSS rule for the noise texture on the body."
+    ],
+    "implementation_rules": [
+      "DO NOT use default Shadcn styles. Override them with the 'Sugar Shack' aesthetic.",
+      "Ensure the 'Pompiere' font is ONLY used for headings and is always large.",
+      "The form should feel like filling out a ledger or a logbook.",
+      "The Result PDF preview should look like an official, stamped document.",
+      "Use the 'maple' color for all borders to maintain high contrast.",
+      "For the Admin Setup page, keep it cleaner but retain the color palette (maybe less texture, more utility)."
+    ],
+    "universal_guidelines": [
+      "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+      "Don't make generic centered layouts. Use asymmetry where possible.",
+      "Create depth through layered design elements (z-index).",
+      "Every interaction needs micro-animations.",
+      "Use 2-3x more spacing than feels comfortable.",
+      "All interactive elements MUST include data-testid."
+    ]
+  }
+}
