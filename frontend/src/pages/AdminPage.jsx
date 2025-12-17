@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Settings, Lock, Save, ArrowLeft, MapPin, DollarSign, TreePine, RefreshCw } from "lucide-react";
+import { Settings, Lock, Save, ArrowLeft, MapPin, DollarSign, TreePine, RefreshCw, Mail } from "lucide-react";
 import axios from "axios";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -20,7 +20,8 @@ export default function AdminPage() {
     ingeo_min_per_tap: 0.15,
     ingeo_max_per_tap: 0.27,
     client_min_per_tap: 0.13,
-    client_max_per_tap: 0.23
+    client_max_per_tap: 0.23,
+    notification_email: "info@sercovier.ca"
   });
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -172,6 +173,36 @@ export default function AdminPage() {
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-8">
+            {/* Notification Email */}
+            <Card className="card-maple" data-testid="settings-email-card">
+              <CardHeader>
+                <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
+                  <Mail className="w-6 h-6 text-honey" />
+                  Courriel de Notification
+                </CardTitle>
+                <CardDescription className="font-body">
+                  L'adresse courriel où les PDF d'estimation seront envoyés pour révision
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <Label htmlFor="notification_email" className="font-body font-bold text-maple">
+                    Adresse courriel
+                  </Label>
+                  <Input
+                    id="notification_email"
+                    name="notification_email"
+                    type="email"
+                    value={settings.notification_email}
+                    onChange={handleInputChange}
+                    placeholder="info@sercovier.ca"
+                    className="input-maple"
+                    data-testid="input-notification-email"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Base Address */}
             <Card className="card-maple" data-testid="settings-address-card">
               <CardHeader>
