@@ -350,7 +350,11 @@ export default function QuotePage() {
             ) : (
               <Card className="card-maple animate-slide-in animate-delay-200 opacity-80" data-testid="empty-results">
                 <CardContent className="py-16 text-center">
-                  <TreePine className="w-16 h-16 text-maple/30 mx-auto mb-4" />
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_a4409994-4d52-461a-a69f-c0a0fac9b743/artifacts/use9xfmg_LOGO_Sercovier-innGeo.png" 
+                    alt="Sercovier-innGéo" 
+                    className="h-16 w-auto mx-auto mb-4 opacity-30"
+                  />
                   <h3 className="font-heading text-xl text-maple/50 mb-2">
                     Votre Estimation
                   </h3>
