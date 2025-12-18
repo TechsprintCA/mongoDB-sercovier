@@ -308,7 +308,7 @@ export default function AdminPage() {
                   Adresse de Base
                 </CardTitle>
                 <CardDescription className="font-body">
-                  L'adresse de départ pour le calcul des distances (bureau d'inGéo)
+                  L'adresse de départ pour le calcul des distances (bureau d'innGéo)
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -365,15 +365,15 @@ export default function AdminPage() {
               </CardContent>
             </Card>
 
-            {/* inGéo Rates */}
+            {/* innGéo Rates */}
             <Card className="card-maple" data-testid="settings-ingeo-card">
               <CardHeader>
                 <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
                   <TreePine className="w-6 h-6 text-honey" />
-                  Option 1: Relevés par inGéo
+                  Option 1: Relevés par innGéo
                 </CardTitle>
                 <CardDescription className="font-body">
-                  Fourchette de prix par entaille lorsque inGéo effectue les relevés
+                  Fourchette de prix par entaille lorsque innGéo effectue les relevés
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -498,7 +498,7 @@ export default function AdminPage() {
       <footer className="bg-maple text-cream py-6 mt-12">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="font-body text-sm opacity-80">
-            Panneau d'administration - inGéo
+            Panneau d'administration - innGéo
           </p>
         </div>
       </footer>
