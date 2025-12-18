@@ -21,6 +21,20 @@ export default function QuotePage() {
   });
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  const [settings, setSettings] = useState(null);
+
+  // Fetch settings on load
+  useState(() => {
+    const fetchSettings = async () => {
+      try {
+        const response = await axios.get(`${API}/settings`);
+        setSettings(response.data);
+      } catch (error) {
+        console.error("Error fetching settings:", error);
+      }
+    };
+    fetchSettings();
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -329,7 +343,7 @@ export default function QuotePage() {
                   )}
 
                   <p className="font-body text-xs text-charcoal/60 text-center pt-4 leading-relaxed">
-                    * Cette évaluation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est innGéo qui fait les relevés. Si nous devons venir sur place, les frais applicables sont de 0,75$/km (aller-retour).
+                    * {settings?.disclaimer_text || "Cette évaluation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est innGéo qui fait les relevés. Si nous devons venir sur place, les frais applicables sont de 0,75$/km (aller-retour)."}
                   </p>
                 </CardContent>
               </Card>
