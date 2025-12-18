@@ -272,7 +272,11 @@ export default function QuotePage() {
               <Card className="results-card animate-slide-in" data-testid="results-card">
                 <CardHeader className="border-b-2 border-maple/20">
                   <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
-                    <CheckCircle className="w-6 h-6 text-honey" />
+                    <img 
+                      src="https://customer-assets.emergentagent.com/job_a4409994-4d52-461a-a69f-c0a0fac9b743/artifacts/use9xfmg_LOGO_Sercovier-innGeo.png" 
+                      alt="Sercovier-innGéo" 
+                      className="h-8 w-auto"
+                    />
                     Estimation des Coûts
                   </CardTitle>
                 </CardHeader>
