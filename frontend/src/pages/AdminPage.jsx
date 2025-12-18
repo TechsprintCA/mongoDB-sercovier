@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Settings, Lock, Save, ArrowLeft, MapPin, DollarSign, TreePine, RefreshCw, Mail, Key } from "lucide-react";
+import { Settings, Lock, Save, ArrowLeft, MapPin, DollarSign, TreePine, RefreshCw, Mail, Key, FileText } from "lucide-react";
 import axios from "axios";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -24,7 +24,8 @@ export default function AdminPage() {
     notification_email: "info@sercovier.ca",
     sender_email: "onboarding@resend.dev",
     resend_api_key: "",
-    openrouteservice_api_key: ""
+    openrouteservice_api_key: "",
+    disclaimer_text: ""
   });
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
