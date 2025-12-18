@@ -271,6 +271,35 @@ export default function AdminPage() {
               </CardContent>
             </Card>
 
+            {/* Disclaimer Text */}
+            <Card className="card-maple" data-testid="settings-disclaimer-card">
+              <CardHeader>
+                <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
+                  <FileText className="w-6 h-6 text-honey" />
+                  Texte d'Avertissement
+                </CardTitle>
+                <CardDescription className="font-body">
+                  Le texte affiché sous les résultats d'estimation (note de bas de page)
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <Label htmlFor="disclaimer_text" className="font-body font-bold text-maple">
+                    Texte à afficher
+                  </Label>
+                  <Textarea
+                    id="disclaimer_text"
+                    name="disclaimer_text"
+                    value={settings.disclaimer_text || ""}
+                    onChange={handleInputChange}
+                    placeholder="Cette évaluation est approximative..."
+                    className="input-maple min-h-[120px]"
+                    data-testid="input-disclaimer-text"
+                  />
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Base Address */}
             <Card className="card-maple" data-testid="settings-address-card">
               <CardHeader>
