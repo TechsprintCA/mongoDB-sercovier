@@ -262,7 +262,7 @@ def generate_pdf(quote: dict) -> bytes:
     
     cost_data = [
         ['Option', 'Coût Minimum', 'Coût Maximum'],
-        ['Option 1: Relevés par inGéo', f"{quote['ingeo_cost_min']:.2f} $", f"{quote['ingeo_cost_max']:.2f} $"],
+        ['Option 1: Relevés par innGéo', f"{quote['ingeo_cost_min']:.2f} $", f"{quote['ingeo_cost_max']:.2f} $"],
         ['Option 2: Relevés par le client', f"{quote['client_cost_min']:.2f} $", f"{quote['client_cost_max']:.2f} $"]
     ]
     
@@ -322,7 +322,7 @@ async def send_quote_email(quote: dict, pdf_bytes: bytes, notification_email: st
             
             <h2 style="color: #C6924B; margin-top: 20px;">Estimation des Coûts</h2>
             <p><strong>Distance aller-retour:</strong> {quote['distance_km_round_trip']:.1f} km</p>
-            <p><strong>Option 1 (inGéo):</strong> {quote['ingeo_cost_min']:.2f}$ - {quote['ingeo_cost_max']:.2f}$</p>
+            <p><strong>Option 1 (innGéo):</strong> {quote['ingeo_cost_min']:.2f}$ - {quote['ingeo_cost_max']:.2f}$</p>
             <p><strong>Option 2 (Client):</strong> {quote['client_cost_min']:.2f}$ - {quote['client_cost_max']:.2f}$</p>
         </div>
         <p style="text-align: center; color: #5A3A1A; margin-top: 20px;">
@@ -465,7 +465,7 @@ async def calculate_quote(request: QuoteRequest):
     
     km_cost = distance_km_round_trip * rate_per_km
     
-    # Option 1: inGéo (distance + taps)
+    # Option 1: innGéo (distance + taps)
     ingeo_cost_min = km_cost + (request.num_taps * ingeo_min)
     ingeo_cost_max = km_cost + (request.num_taps * ingeo_max)
     
