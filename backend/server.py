@@ -77,6 +77,7 @@ class Settings(BaseModel):
     sender_email: str = Field(default="onboarding@resend.dev")
     resend_api_key: Optional[str] = None
     openrouteservice_api_key: Optional[str] = None
+    disclaimer_text: str = Field(default="Cette évaluation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est innGéo qui fait les relevés. Si nous devons venir sur place, les frais applicables sont de 0,75$/km (aller-retour).")
 
 class SettingsUpdate(BaseModel):
     base_address: Optional[str] = None
@@ -89,6 +90,7 @@ class SettingsUpdate(BaseModel):
     sender_email: Optional[str] = None
     resend_api_key: Optional[str] = None
     openrouteservice_api_key: Optional[str] = None
+    disclaimer_text: Optional[str] = None
 
 class QuoteRequest(BaseModel):
     client_name: str
