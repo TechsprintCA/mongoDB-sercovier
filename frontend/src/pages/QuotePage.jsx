@@ -85,9 +85,13 @@ export default function QuotePage() {
       <header className="bg-maple text-cream py-4 px-6 shadow-lg">
         <div className="max-w-6xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <TreePine className="w-8 h-8 text-honey" />
-            <h1 className="font-heading text-2xl md:text-3xl tracking-wider">
-              Évaluation d'Érablière
+            <img 
+              src="https://customer-assets.emergentagent.com/job_a4409994-4d52-461a-a69f-c0a0fac9b743/artifacts/use9xfmg_LOGO_Sercovier-innGeo.png" 
+              alt="Sercovier-innGéo" 
+              className="h-10 w-auto"
+            />
+            <h1 className="font-heading text-xl md:text-2xl tracking-wider">
+              L'innovation géomatique au service des érablières
             </h1>
           </div>
           <a 
@@ -105,11 +109,10 @@ export default function QuotePage() {
         {/* Introduction */}
         <div className="text-center mb-10 animate-slide-in">
           <h2 className="font-heading text-4xl md:text-5xl text-maple mb-4">
-            Calculateur de Devis
+            Soumission automatique
           </h2>
           <p className="font-body text-charcoal/80 text-lg max-w-2xl mx-auto">
-            Obtenez une estimation des coûts pour l'évaluation géomatique de votre érablière. 
-            Remplissez le formulaire ci-dessous pour recevoir votre devis.
+            Pour obtenir une estimation des coûts du service géomatique afin de cartographier votre érablière, veuillez remplir le formulaire ci-dessous. Vous recevrez les résultats immédiatement.
           </p>
         </div>
 
@@ -118,7 +121,11 @@ export default function QuotePage() {
           <Card className="card-maple animate-slide-in animate-delay-100" data-testid="quote-form-card">
             <CardHeader>
               <CardTitle className="font-heading text-2xl text-maple flex items-center gap-2">
-                <Calculator className="w-6 h-6 text-honey" />
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_a4409994-4d52-461a-a69f-c0a0fac9b743/artifacts/use9xfmg_LOGO_Sercovier-innGeo.png" 
+                  alt="Sercovier-innGéo" 
+                  className="h-8 w-auto"
+                />
                 Informations de l'Érablière
               </CardTitle>
             </CardHeader>
