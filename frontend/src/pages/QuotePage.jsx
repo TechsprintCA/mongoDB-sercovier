@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -24,7 +24,7 @@ export default function QuotePage() {
   const [settings, setSettings] = useState(null);
 
   // Fetch settings on load
-  useState(() => {
+  useEffect(() => {
     const fetchSettings = async () => {
       try {
         const response = await axios.get(`${API}/settings`);
