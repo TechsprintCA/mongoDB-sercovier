@@ -292,10 +292,10 @@ export default function QuotePage() {
                     </p>
                   </div>
 
-                  {/* Option 1: inGéo */}
+                  {/* Option 1: innGéo */}
                   <div className="bg-maple/10 p-5 rounded-lg border-2 border-maple">
                     <h4 className="font-heading text-xl text-maple mb-3">
-                      Option 1: Relevés par inGéo
+                      Option 1: Relevés par innGéo
                     </h4>
                     <p className="font-body text-sm text-charcoal/70 mb-3">
                       Distance + coût par entaille
@@ -329,7 +329,7 @@ export default function QuotePage() {
                   )}
 
                   <p className="font-body text-xs text-charcoal/60 text-center pt-4 leading-relaxed">
-                    * Cette évaluation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est inGéo qui fait les relevés.
+                    * Cette évaluation est approximative pour des fins d'évaluation du budget. Le coût réel est calculé en fonction du pied linéaire de tubulure relevé, soit 0,025$/pied linéaire si c'est le client qui fait lui-même les relevés, ou 0,03$/pied linéaire plus le déplacement si c'est innGéo qui fait les relevés. Si nous devons venir sur place, les frais applicables sont de 0,75$/km (aller-retour).
                   </p>
                 </CardContent>
               </Card>
@@ -375,7 +375,7 @@ export default function QuotePage() {
       <footer className="bg-maple text-cream py-6 mt-12">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="font-body text-sm opacity-80">
-            © 2024 inGéo - Services d'évaluation géomatique pour érablières
+            © 2024 innGéo - Soumission automatique
           </p>
         </div>
       </footer>
